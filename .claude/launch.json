@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "clicklessai-demo",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["serve", "/Users/elhj/Desktop/dev_projects/clicklessai-demo", "-l", "3456", "--no-clipboard"],
+      "port": 3456
+    }
+  ]
+}

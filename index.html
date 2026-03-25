@@ -1,0 +1,2883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClicklessAI — From RFP to Proposal in 7 Days</title>
+<meta name="description" content="Watch how ClicklessAI automates federal RFP proposal responses. From data ingestion to compliant delivery in 7 business days.">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<!-- GSAP + ScrollTrigger -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+<!-- Anime.js for SVG path drawing -->
+<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
+
+<!-- tsParticles -->
+<script src="https://cdn.jsdelivr.net/npm/tsparticles-engine@2.12.0/tsparticles.engine.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tsparticles-slim@2.12.0/tsparticles.slim.bundle.min.js"></script>
+
+<!-- CountUp.js -->
+<script src="https://cdn.jsdelivr.net/npm/countup.js@2.8.0/dist/countUp.umd.js"></script>
+
+<!-- Howler.js -->
+<script src="https://cdn.jsdelivr.net/npm/howler@2.2.4/dist/howler.min.js"></script>
+
+<style>
+/* ============================================
+   LAYER 1 — DESIGN TOKENS
+   ============================================ */
+:root {
+  /* Brand Colors */
+  --color-primary: #4c4aca;
+  --color-primary-light: #6b69e0;
+  --color-primary-glow: rgba(76, 74, 202, 0.4);
+  --color-primary-dim: rgba(76, 74, 202, 0.15);
+  --color-secondary: #1e1e3a;
+  --color-secondary-fg: #a5a5f0;
+  --color-bg: #0a0a0a;
+  --color-bg-card: #111111;
+  --color-bg-elevated: #161622;
+  --color-border: #2a2a2a;
+  --color-border-active: #4c4aca;
+  --color-text: #ffffff;
+  --color-text-muted: #888899;
+  --color-text-dim: #555566;
+  --color-success: #22c55e;
+  --color-success-dim: rgba(34, 197, 94, 0.15);
+  --color-warning: #f59e0b;
+  --color-warning-dim: rgba(245, 158, 11, 0.15);
+  --color-error: #ef4444;
+  --color-stamp: #22c55e;
+
+  /* Easing Curves */
+  --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snappy: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-float: cubic-bezier(0.37, 0, 0.63, 1);
+  --ease-reveal: cubic-bezier(0.77, 0, 0.175, 1);
+
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+  --space-4xl: 6rem;
+
+  /* Z-Index Scale */
+  --z-bg: 0;
+  --z-glow: 1;
+  --z-mid: 2;
+  --z-main: 3;
+  --z-text: 4;
+  --z-fx: 5;
+  --z-particles: 6;
+  --z-repo: 50;
+  --z-controls: 100;
+  --z-overlay: 200;
+
+  /* Shadows */
+  --shadow-card: 0 4px 24px rgba(0,0,0,0.5);
+  --shadow-glow: 0 0 40px var(--color-primary-glow);
+  --shadow-glow-sm: 0 0 20px var(--color-primary-glow);
+  --shadow-stamp: 0 0 60px rgba(34, 197, 94, 0.5);
+
+  /* Sizing */
+  --repo-card-w: 200px;
+  --repo-card-h: auto;
+}
+
+/* ============================================
+   LAYER 2 — RESET & BASE
+   ============================================ */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+img { max-width: 100%; display: block; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+a { color: inherit; text-decoration: none; }
+
+/* ============================================
+   LAYER 3 — TYPOGRAPHY SYSTEM
+   ============================================ */
+.t-hero {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.t-stage-title {
+  font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.t-stage-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--color-primary);
+}
+
+.t-body {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.t-caption {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-text-dim);
+}
+
+.t-value {
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.t-stat {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 800;
+  color: var(--color-primary);
+}
+
+/* ============================================
+   LAYER 4 — LAYOUT SYSTEM
+   ============================================ */
+.demo {
+  position: relative;
+  width: 100%;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.stage.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.stage__inner {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-xl);
+  z-index: var(--z-text);
+  max-height: 100vh;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.stage__inner::-webkit-scrollbar { display: none; }
+
+.stage__center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-lg);
+}
+
+.stage__split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2xl);
+  align-items: center;
+}
+
+.stage__triple {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: var(--space-lg);
+}
+
+/* Depth Layers */
+.layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.depth-0 { z-index: var(--z-bg); }
+.depth-1 { z-index: var(--z-glow); }
+.depth-2 { z-index: var(--z-mid); }
+.depth-3 { z-index: var(--z-main); }
+.depth-4 { z-index: var(--z-text); pointer-events: auto; }
+.depth-5 { z-index: var(--z-fx); }
+
+/* Fixed position stages container */
+.stage-viewport {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* Particles container */
+#particles-bg {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-particles);
+  pointer-events: none;
+}
+
+/* ============================================
+   LAYER 5 — COMPONENT STYLES
+   ============================================ */
+
+/* --- Repository Card (persistent) --- */
+.repo__card {
+  position: fixed;
+  top: 60px;
+  right: var(--space-md);
+  width: var(--repo-card-w);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  padding: var(--space-sm) var(--space-md);
+  z-index: var(--z-repo);
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  box-shadow: var(--shadow-card);
+}
+
+.repo__card-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+}
+
+.repo__card-icon {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  background: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+
+.repo__card-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.repo__card-subtitle {
+  font-size: 0.5625rem;
+  color: var(--color-text-dim);
+}
+
+.repo__card-stats {
+  display: none;
+}
+
+.repo__card-stat {
+  background: var(--color-secondary);
+  padding: var(--space-xs) var(--space-sm);
+  font-size: 0.6875rem;
+}
+
+.repo__card-stat-value {
+  color: var(--color-secondary-fg);
+  font-weight: 600;
+}
+
+/* --- Controls --- */
+.controls {
+  position: fixed;
+  top: var(--space-md);
+  right: var(--space-md);
+  display: flex;
+  gap: 4px;
+  z-index: var(--z-controls);
+}
+
+.controls__btn {
+  width: 36px;
+  height: 36px;
+  background: rgba(17, 17, 17, 0.8);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.625rem;
+  font-weight: 600;
+  backdrop-filter: blur(10px);
+  transition: border-color 0.3s var(--ease-snappy), color 0.3s;
+}
+
+.controls__btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-text);
+}
+
+.controls__btn--play {
+  background: rgba(76, 74, 202, 0.2);
+  border-color: var(--color-primary);
+  color: var(--color-primary-light);
+}
+
+/* --- Progress Bar --- */
+.progress {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--color-border);
+  z-index: var(--z-controls);
+}
+
+.progress__bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-primary-light));
+  transition: width 0.3s var(--ease-cinematic);
+}
+
+/* --- Stage Dots --- */
+.stage-dots {
+  position: fixed;
+  right: var(--space-md);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  z-index: var(--z-controls);
+}
+
+.stage-dots__dot {
+  cursor: pointer;
+  width: 8px;
+  height: 8px;
+  background: var(--color-border);
+  transition: all 0.4s var(--ease-snappy);
+}
+
+.stage-dots__dot.is-active {
+  background: var(--color-primary);
+  box-shadow: var(--shadow-glow-sm);
+  transform: scale(1.5);
+}
+
+.stage-dots__dot.is-complete {
+  background: var(--color-success);
+}
+
+/* --- Logo --- */
+.logo {
+  position: fixed;
+  top: var(--space-lg);
+  left: var(--space-xl);
+  z-index: var(--z-controls);
+  height: 28px;
+  opacity: 0.9;
+}
+
+.logo img {
+  height: 100%;
+  width: auto;
+}
+
+/* --- S1: Data Call Form --- */
+.s1__form {
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.s1__form__field {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  padding: var(--space-sm) var(--space-md);
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.s1__form__label {
+  font-size: 0.6875rem;
+  color: var(--color-text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 2px;
+}
+
+.s1__form__value {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-text);
+  min-height: 1.2em;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.s1__progress {
+  width: 100%;
+  height: 4px;
+  background: var(--color-border);
+  margin-top: var(--space-sm);
+  overflow: hidden;
+}
+
+.s1__progress__bar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-primary-light));
+}
+
+/* --- S2: RFP Submission --- */
+.s2__document {
+  width: 200px;
+  height: 260px;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  padding: var(--space-md);
+  position: relative;
+  opacity: 0;
+}
+
+.s2__document__title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-bottom: var(--space-sm);
+}
+
+.s2__document__line {
+  height: 3px;
+  background: var(--color-border);
+  margin-bottom: var(--space-xs);
+  width: 100%;
+}
+
+.s2__document__line--highlight {
+  background: var(--color-warning);
+}
+
+.s2__scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--color-primary);
+  box-shadow: 0 0 10px var(--color-primary-glow);
+  opacity: 0;
+  top: 0;
+}
+
+.s2__matrix {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  max-width: 500px;
+}
+
+.s2__matrix__row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 80px;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  font-size: 0.8125rem;
+  opacity: 0;
+  transform: translateX(20px);
+}
+
+.s2__matrix__row--header {
+  background: var(--color-secondary);
+  font-weight: 600;
+  color: var(--color-secondary-fg);
+  text-transform: uppercase;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+}
+
+.s2__matrix__status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-weight: 600;
+}
+
+.s2__matrix__status--green { color: var(--color-success); }
+.s2__matrix__status--orange { color: var(--color-warning); }
+
+/* SVG overlay for connecting lines */
+.s2__lines-svg {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-fx);
+  pointer-events: none;
+}
+
+.s2__lines-svg path {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 1.5;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  opacity: 0.6;
+}
+
+/* --- S3: RFP-Specific Data Call --- */
+.s3__questions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  width: 100%;
+  max-width: 600px;
+}
+
+.s3__question__card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-warning);
+  padding: var(--space-lg);
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+.s3__question__card.is-complete {
+  border-color: var(--color-success);
+}
+
+.s3__question__label {
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-warning);
+  margin-bottom: var(--space-sm);
+}
+
+.s3__question__card.is-complete .s3__question__label {
+  color: var(--color-success);
+}
+
+.s3__question__text {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  margin-bottom: var(--space-sm);
+}
+
+.s3__question__answer {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--color-border);
+  opacity: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.s3__status {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-success);
+  text-align: center;
+  margin-top: var(--space-lg);
+  opacity: 0;
+}
+
+/* --- S4: Draft Generation --- */
+.s4__panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: var(--space-lg);
+  width: 100%;
+}
+
+.s4__panel {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  padding: var(--space-lg);
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.s4__panel__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.s4__panel__title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.s4__panel__pct {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.s4__panel__content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  overflow: hidden;
+}
+
+.s4__panel__line {
+  height: 3px;
+  background: var(--color-border);
+  opacity: 0;
+}
+
+.s4__panel__line.is-active {
+  background: var(--color-primary-dim);
+  opacity: 1;
+}
+
+.s4__timer {
+  text-align: center;
+  margin-top: var(--space-xl);
+  opacity: 0;
+}
+
+.s4__timer__value {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 800;
+  color: var(--color-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.s4__timer__label {
+  font-size: 0.8125rem;
+  color: var(--color-text-dim);
+  margin-top: var(--space-xs);
+}
+
+/* Unified document after fold */
+.s4__unified {
+  background: var(--color-bg-card);
+  border: 2px solid var(--color-primary);
+  padding: var(--space-xl);
+  text-align: center;
+  box-shadow: var(--shadow-glow);
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+/* --- S5: Human Review --- */
+.s5__workspace {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2xl);
+  width: 100%;
+  align-items: start;
+}
+
+.s5__document {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  padding: var(--space-lg);
+  min-height: 280px;
+  position: relative;
+}
+
+.s5__document__page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.s5__document__text-line {
+  height: 3px;
+  background: var(--color-border);
+}
+
+.s5__document__correction {
+  position: relative;
+}
+
+.s5__document__correction::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--color-error);
+}
+
+.s5__document__correction.is-active::after {
+  width: 100%;
+  transition: width 0.6s var(--ease-cinematic);
+}
+
+.s5__document__replacement {
+  height: 3px;
+  background: var(--color-success);
+  margin-top: 2px;
+  opacity: 0;
+  width: 80%;
+}
+
+.s5__stamp {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-12deg) scale(0);
+  border: 4px solid var(--color-stamp);
+  padding: var(--space-md) var(--space-xl);
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--color-stamp);
+  letter-spacing: 0.1em;
+  opacity: 0;
+}
+
+.s5__scorecard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.s5__scorecard__title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: var(--space-sm);
+}
+
+.s5__score-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  opacity: 0;
+  transform: translateX(20px);
+}
+
+.s5__score-row__label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+}
+
+.s5__score-row__name {
+  color: var(--color-text-muted);
+}
+
+.s5__score-row__value {
+  font-weight: 700;
+  color: var(--color-success);
+  font-variant-numeric: tabular-nums;
+}
+
+.s5__score-row__bar {
+  height: 6px;
+  background: var(--color-border);
+  overflow: hidden;
+}
+
+.s5__score-row__fill {
+  height: 100%;
+  width: 0%;
+  background: var(--color-success);
+}
+
+.s5__overall {
+  margin-top: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-border);
+  text-align: center;
+  opacity: 0;
+}
+
+.s5__overall__score {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--color-success);
+}
+
+.s5__overall__label {
+  font-size: 0.75rem;
+  color: var(--color-text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* --- S6: Delivery --- */
+.s6__cover {
+  background: var(--color-bg-card);
+  border: 2px solid var(--color-primary);
+  padding: var(--space-3xl) var(--space-xl);
+  text-align: center;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  box-shadow: var(--shadow-glow);
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+.s6__cover__label {
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--color-primary);
+  margin-bottom: var(--space-sm);
+}
+
+.s6__cover__title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: var(--space-xs);
+}
+
+.s6__cover__client {
+  font-size: 1.125rem;
+  color: var(--color-secondary-fg);
+}
+
+.s6__deliverables {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: var(--space-lg);
+  width: 100%;
+  max-width: 700px;
+  margin: var(--space-2xl) auto 0;
+}
+
+.s6__deliverable {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  padding: var(--space-lg);
+  text-align: center;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.s6__deliverable__icon {
+  width: 48px;
+  height: 48px;
+  background: var(--color-primary-dim);
+  margin: 0 auto var(--space-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+
+.s6__deliverable__name {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.s6__value-props {
+  text-align: center;
+  margin-top: var(--space-2xl);
+  opacity: 0;
+}
+
+.s6__value-props p {
+  font-size: 1.125rem;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-sm);
+}
+
+.s6__value-props strong {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.s6__value-props .t-accent {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+/* --- Showcase Slides --- */
+.showcase__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  background: var(--color-primary-dim);
+  border: 1px solid var(--color-primary);
+  padding: var(--space-xs) var(--space-md);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-primary-light);
+  margin-bottom: var(--space-lg);
+}
+
+.showcase__solicitation {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  padding: var(--space-lg) var(--space-xl);
+  margin-bottom: var(--space-xl);
+  max-width: 700px;
+  opacity: 0;
+}
+
+.showcase__solicitation-row {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-xs) 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.8125rem;
+}
+
+.showcase__solicitation-row:last-child { border-bottom: none; }
+
+.showcase__solicitation-label {
+  color: var(--color-text-dim);
+}
+
+.showcase__solicitation-value {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.showcase__volumes {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: var(--space-md);
+  width: 100%;
+  max-width: 800px;
+}
+
+.showcase__volume {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  padding: var(--space-md);
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.showcase__volume-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: var(--space-sm);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.showcase__volume-name {
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.showcase__volume-pages {
+  font-size: 0.6875rem;
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.showcase__volume-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.showcase__volume-section {
+  font-size: 0.6875rem;
+  color: var(--color-text-dim);
+  padding: 2px 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.showcase__volume-section::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  background: var(--color-primary-dim);
+  flex-shrink: 0;
+}
+
+/* Showcase stats */
+.showcase__stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-md);
+  width: 100%;
+  max-width: 800px;
+}
+
+.showcase__stat {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  padding: var(--space-lg) var(--space-md);
+  text-align: center;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.showcase__stat-value {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 800;
+  color: var(--color-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.showcase__stat-label {
+  font-size: 0.6875rem;
+  color: var(--color-text-dim);
+  margin-top: var(--space-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* CPARS badges */
+.showcase__cpars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-md);
+  width: 100%;
+  max-width: 800px;
+  margin-top: var(--space-xl);
+}
+
+.showcase__cpars-ref {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  padding: var(--space-md);
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.showcase__cpars-ref-name {
+  font-size: 0.6875rem;
+  color: var(--color-text-dim);
+  margin-bottom: var(--space-xs);
+}
+
+.showcase__cpars-ref-agency {
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-bottom: var(--space-sm);
+}
+
+.showcase__cpars-ref-score {
+  display: inline-block;
+  background: var(--color-success-dim);
+  color: var(--color-success);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  padding: 2px var(--space-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.showcase__cpars-ref-value {
+  font-size: 0.6875rem;
+  color: var(--color-text-dim);
+  margin-top: var(--space-xs);
+}
+
+/* Document gallery */
+.gallery {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.gallery__viewport {
+  position: relative;
+  width: 100%;
+  max-height: 60vh;
+  overflow: hidden;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+}
+
+.gallery__track {
+  display: flex;
+  transition: transform 0.8s var(--ease-cinematic);
+  height: 60vh;
+}
+
+.gallery__slide {
+  min-width: 100%;
+  max-width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.gallery__slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: top center;
+  display: block;
+  background: #fff;
+}
+
+.gallery__label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: var(--space-sm) var(--space-md);
+  background: linear-gradient(transparent, rgba(0,0,0,0.85));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.gallery__label-text {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.gallery__label-page {
+  font-size: 0.6875rem;
+  color: var(--color-text-dim);
+}
+
+.gallery__dots {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin-top: var(--space-md);
+}
+
+.gallery__dot {
+  width: 6px;
+  height: 6px;
+  background: var(--color-border);
+  cursor: pointer;
+  transition: all 0.3s var(--ease-snappy);
+}
+
+.gallery__dot.is-active {
+  background: var(--color-primary);
+  transform: scale(1.4);
+}
+
+.gallery__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  background: rgba(0,0,0,0.6);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.gallery__nav:hover {
+  background: rgba(76,74,202,0.4);
+}
+
+.gallery__nav--prev { left: var(--space-sm); }
+.gallery__nav--next { right: var(--space-sm); }
+
+@media (max-width: 768px) {
+  .showcase__volumes { grid-template-columns: 1fr; max-width: 400px; }
+  .showcase__stats { grid-template-columns: 1fr 1fr; }
+  .showcase__cpars { grid-template-columns: 1fr 1fr; }
+  .gallery__nav { display: none; }
+}
+
+/* --- CTA Screen --- */
+.cta__content {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.cta__buttons {
+  display: flex;
+  gap: var(--space-lg);
+  justify-content: center;
+  margin-top: var(--space-2xl);
+}
+
+.cta__btn {
+  padding: var(--space-md) var(--space-xl);
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all 0.3s var(--ease-snappy);
+  min-width: 240px;
+  text-align: center;
+}
+
+.cta__btn--primary {
+  background: var(--color-primary);
+  color: var(--color-text);
+  box-shadow: var(--shadow-glow);
+}
+
+.cta__btn--primary:hover {
+  background: var(--color-primary-light);
+  box-shadow: 0 0 50px var(--color-primary-glow);
+  transform: translateY(-2px);
+}
+
+.cta__btn--secondary {
+  background: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+}
+
+.cta__btn--secondary:hover {
+  border-color: var(--color-primary);
+  color: var(--color-text);
+  transform: translateY(-2px);
+}
+
+/* --- Glow effects --- */
+.glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.glow-orb--primary {
+  background: var(--color-primary);
+}
+
+.glow-orb--secondary {
+  background: var(--color-secondary-fg);
+}
+
+/* ============================================
+   LAYER 6 — ANIMATION STATES
+   ============================================ */
+.is-active {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.is-typing .s1__form__value::after {
+  content: '|';
+  animation: blink 0.6s step-end infinite;
+  color: var(--color-primary);
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.is-pulsing {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: var(--shadow-card); border-color: var(--color-border); }
+  50% { box-shadow: var(--shadow-glow); border-color: var(--color-primary); }
+}
+
+@keyframes float-loop {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-3px); }
+}
+
+.is-floating {
+  animation: float-loop 3s var(--ease-float) infinite;
+}
+
+.char-reveal .char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+/* ============================================
+   LAYER 7 — RESPONSIVE OVERRIDES
+   ============================================ */
+@media (max-width: 768px) {
+  .stage__split {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+
+  .s4__panels {
+    grid-template-columns: 1fr;
+  }
+
+  .s5__workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .s6__deliverables {
+    grid-template-columns: 1fr;
+    max-width: 300px;
+  }
+
+  .repo__card {
+    --repo-card-w: 180px;
+    --repo-card-h: 120px;
+    top: var(--space-md);
+    right: var(--space-md);
+  }
+
+  .repo__card-stats { display: none; }
+
+  .cta__buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .stage-dots { display: none; }
+
+  .logo { left: var(--space-md); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .stage {
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Particle Background -->
+<div id="particles-bg" aria-hidden="true"></div>
+
+<!-- Logo -->
+<div class="logo">
+  <img src="assets/ClicklessAI.png" alt="ClicklessAI">
+</div>
+
+<!-- Controls -->
+<div class="controls">
+  <button class="controls__btn" id="btn-prev" title="Previous Stage" aria-label="Previous stage">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15,18 9,12 15,6"/></svg>
+  </button>
+  <button class="controls__btn controls__btn--play" id="btn-play" title="Play / Pause" aria-label="Play or pause">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="icon-pause"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="icon-play" style="display:none"><polygon points="5,3 19,12 5,21"/></svg>
+  </button>
+  <button class="controls__btn" id="btn-next" title="Next Stage" aria-label="Next stage">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9,18 15,12 9,6"/></svg>
+  </button>
+  <button class="controls__btn" id="btn-sound" title="Toggle Sound" aria-label="Toggle sound">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+      <line x1="23" y1="9" x2="17" y2="15"/>
+      <line x1="17" y1="9" x2="23" y2="15"/>
+    </svg>
+  </button>
+  <button class="controls__btn" id="btn-skip" title="Skip to CTA">
+    SKIP
+  </button>
+</div>
+
+<!-- Stage Progress Dots -->
+<nav class="stage-dots" aria-label="Stage progress">
+  <div class="stage-dots__dot" data-dot="0"></div>
+  <div class="stage-dots__dot" data-dot="1"></div>
+  <div class="stage-dots__dot" data-dot="2"></div>
+  <div class="stage-dots__dot" data-dot="3"></div>
+  <div class="stage-dots__dot" data-dot="4"></div>
+  <div class="stage-dots__dot" data-dot="5"></div>
+  <div class="stage-dots__dot" data-dot="6"></div>
+  <div class="stage-dots__dot" data-dot="7"></div>
+  <div class="stage-dots__dot" data-dot="8"></div>
+  <div class="stage-dots__dot" data-dot="9"></div>
+</nav>
+
+<!-- Bottom Progress Bar -->
+<div class="progress">
+  <div class="progress__bar" id="progress-bar"></div>
+</div>
+
+<!-- Persistent Repository Card -->
+<div class="repo__card" id="repo-card">
+  <div class="repo__card-header">
+    <div class="repo__card-icon">AC</div>
+    <div>
+      <div class="repo__card-title">Apex Consulting</div>
+      <div class="repo__card-subtitle">Company Repository</div>
+    </div>
+  </div>
+  <div class="repo__card-stats">
+    <div class="repo__card-stat">
+      <div class="repo__card-stat-value">UEI Verified</div>
+    </div>
+    <div class="repo__card-stat">
+      <div class="repo__card-stat-value">CAGE Active</div>
+    </div>
+    <div class="repo__card-stat">
+      <div class="repo__card-stat-value">ISO 27001</div>
+    </div>
+    <div class="repo__card-stat">
+      <div class="repo__card-stat-value">Secret FCL</div>
+    </div>
+  </div>
+</div>
+
+<!-- Stage Viewport (fixed, stages render here) -->
+<div class="stage-viewport" id="stage-viewport">
+
+  <!-- HERO / INTRO -->
+  <section class="stage is-active" id="stage-hero" data-stage="hero">
+    <div class="layer depth-0" aria-hidden="true">
+      <div class="glow-orb glow-orb--primary" style="width:600px;height:600px;top:-200px;left:50%;transform:translateX(-50%)"></div>
+    </div>
+    <div class="layer depth-4">
+      <div class="stage__inner">
+        <div class="stage__center">
+          <p class="t-stage-label" id="hero-label">How It Works</p>
+          <h1 class="t-hero" id="hero-title">From RFP to Proposal<br>in 7 Days</h1>
+          <p class="t-body" style="max-width:500px" id="hero-subtitle">Watch how ClicklessAI transforms solicitation chaos into compliant, winning proposals — automatically.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAGE 1 — DATA CALL -->
+  <section class="stage" id="stage-1" data-stage="1">
+    <div class="layer depth-0" aria-hidden="true">
+      <div class="glow-orb glow-orb--primary" style="width:500px;height:500px;bottom:-150px;left:-100px"></div>
+    </div>
+    <div class="layer depth-4">
+      <div class="stage__inner">
+        <div class="stage__center">
+          <p class="t-stage-label">Stage 1</p>
+          <h2 class="t-stage-title" id="s1-title">Data Call</h2>
+          <p class="t-body">Your company data populates in real time</p>
+          <div class="s1__form" id="s1-form">
+            <div class="s1__form__field" data-field="company">
+              <div class="s1__form__label">Legal Company Name</div>
+              <div class="s1__form__value"></div>
+            </div>
+            <div class="s1__form__field" data-field="uei">
+              <div class="s1__form__label">UEI Number</div>
+              <div class="s1__form__value"></div>
+            </div>
+            <div class="s1__form__field" data-field="cage">
+              <div class="s1__form__label">CAGE Code</div>
+              <div class="s1__form__value"></div>
+            </div>
+            <div class="s1__form__field" data-field="naics">
+              <div class="s1__form__label">Primary NAICS</div>
+              <div class="s1__form__value"></div>
+            </div>
+            <div class="s1__form__field" data-field="clearance">
+              <div class="s1__form__label">Facility Clearance</div>
+              <div class="s1__form__value"></div>
+            </div>
+            <div class="s1__form__field" data-field="vehicles">
+              <div class="s1__form__label">Contract Vehicles</div>
+              <div class="s1__form__value"></div>
+            </div>
+            <div class="s1__progress">
+              <div class="s1__progress__bar" id="s1-progress"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAGE 2 — RFP SUBMISSION -->
+  <section class="stage" id="stage-2" data-stage="2">
+    <div class="layer depth-0" aria-hidden="true">
+      <div class="glow-orb glow-orb--secondary" style="width:400px;height:400px;top:10%;right:-100px"></div>
+    </div>
+    <div class="layer depth-4">
+      <div class="stage__inner">
+        <p class="t-stage-label">Stage 2</p>
+        <h2 class="t-stage-title" id="s2-title">RFP Submission</h2>
+        <p class="t-body" style="margin-bottom:var(--space-xl)">Documents are ingested, scanned, and matched against your repository</p>
+        <div class="stage__split">
+          <!-- Document being scanned -->
+          <div style="display:flex;justify-content:center">
+            <div class="s2__document" id="s2-doc">
+              <div class="s2__document__title">FA8620-26-R-0042.pdf</div>
+              <div class="s2__document__line"></div>
+              <div class="s2__document__line"></div>
+              <div class="s2__document__line s2__document__line--highlight"></div>
+              <div class="s2__document__line"></div>
+              <div class="s2__document__line s2__document__line--highlight"></div>
+              <div class="s2__document__line"></div>
+              <div class="s2__document__line"></div>
+              <div class="s2__document__line s2__document__line--highlight"></div>
+              <div class="s2__document__line"></div>
+              <div class="s2__document__line"></div>
+              <div class="s2__document__line"></div>
+              <div class="s2__document__line s2__document__line--highlight"></div>
+              <div class="s2__document__line"></div>
+              <div class="s2__document__line"></div>
+              <div class="s2__scan-line" id="s2-scan"></div>
+            </div>
+          </div>
+          <!-- Compliance Matrix -->
+          <div class="s2__matrix" id="s2-matrix">
+            <div class="s2__matrix__row s2__matrix__row--header" style="opacity:0">
+              <span>Requirement</span>
+              <span>Source</span>
+              <span>Status</span>
+            </div>
+            <div class="s2__matrix__row" data-status="green">
+              <span>Past Performance (3 refs)</span>
+              <span>Section L.4</span>
+              <span class="s2__matrix__status s2__matrix__status--green">Matched</span>
+            </div>
+            <div class="s2__matrix__row" data-status="green">
+              <span>ISO 27001 Certification</span>
+              <span>Section L.6</span>
+              <span class="s2__matrix__status s2__matrix__status--green">Matched</span>
+            </div>
+            <div class="s2__matrix__row" data-status="orange">
+              <span>Key Personnel (PM)</span>
+              <span>Section L.5</span>
+              <span class="s2__matrix__status s2__matrix__status--orange">Confirm</span>
+            </div>
+            <div class="s2__matrix__row" data-status="green">
+              <span>Facility Clearance — Secret</span>
+              <span>Section M.2</span>
+              <span class="s2__matrix__status s2__matrix__status--green">Matched</span>
+            </div>
+            <div class="s2__matrix__row" data-status="orange">
+              <span>Transition Plan Approach</span>
+              <span>Section L.7</span>
+              <span class="s2__matrix__status s2__matrix__status--orange">Confirm</span>
+            </div>
+            <div class="s2__matrix__row" data-status="green">
+              <span>CAGE / UEI Active</span>
+              <span>Section K</span>
+              <span class="s2__matrix__status s2__matrix__status--green">Matched</span>
+            </div>
+            <div class="s2__matrix__row" data-status="orange">
+              <span>Staffing Plan Details</span>
+              <span>Section L.8</span>
+              <span class="s2__matrix__status s2__matrix__status--orange">Confirm</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAGE 3 — RFP-SPECIFIC DATA CALL -->
+  <section class="stage" id="stage-3" data-stage="3">
+    <div class="layer depth-0" aria-hidden="true">
+      <div class="glow-orb glow-orb--primary" style="width:500px;height:500px;top:50%;left:50%;transform:translate(-50%,-50%)"></div>
+    </div>
+    <div class="layer depth-4">
+      <div class="stage__inner">
+        <div class="stage__center">
+          <p class="t-stage-label">Stage 3</p>
+          <h2 class="t-stage-title" id="s3-title">RFP-Specific Data Call</h2>
+          <p class="t-body">Flagged items get resolved with targeted questions</p>
+          <div class="s3__questions" id="s3-questions">
+            <div class="s3__question__card" data-q="1">
+              <div class="s3__question__label">Confirmation Required</div>
+              <div class="s3__question__text">Who will serve as the Program Manager for this effort?</div>
+              <div class="s3__question__answer">Sarah Chen — PMP, 12 yrs DoD program management, TS/SCI cleared. Led 3 similar IDIQ task orders ($15M–$40M).</div>
+            </div>
+            <div class="s3__question__card" data-q="2">
+              <div class="s3__question__label">Confirmation Required</div>
+              <div class="s3__question__text">Describe your transition approach for Day 1 operational capability.</div>
+              <div class="s3__question__answer">30-day phased transition: Week 1–2 knowledge transfer, Week 3 parallel operations, Week 4 full cutover with zero-downtime SLA.</div>
+            </div>
+            <div class="s3__question__card" data-q="3">
+              <div class="s3__question__label">Confirmation Required</div>
+              <div class="s3__question__text">Provide staffing plan details including FTE allocation by CLIN.</div>
+              <div class="s3__question__answer">14 FTEs across 3 CLINs: CLIN 0001 (8 FTE engineering), CLIN 0002 (4 FTE operations), CLIN 0003 (2 FTE management).</div>
+            </div>
+          </div>
+          <div class="s3__status" id="s3-status">All Requirements Confirmed — Ready to Draft</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAGE 4 — DRAFT GENERATION -->
+  <section class="stage" id="stage-4" data-stage="4">
+    <div class="layer depth-0" aria-hidden="true">
+      <div class="glow-orb glow-orb--primary" style="width:700px;height:700px;top:-200px;right:-200px"></div>
+    </div>
+    <div class="layer depth-4">
+      <div class="stage__inner">
+        <div class="stage__center">
+          <p class="t-stage-label">Stage 4</p>
+          <h2 class="t-stage-title" id="s4-title">Draft Generation</h2>
+          <p class="t-body">Three volumes generated simultaneously from your repository data</p>
+
+          <div class="s4__panels" id="s4-panels">
+            <!-- Volume I -->
+            <div class="s4__panel" data-volume="1">
+              <div class="s4__panel__header">
+                <span class="s4__panel__title">Vol I — Technical</span>
+                <span class="s4__panel__pct" data-pct>0%</span>
+              </div>
+              <div class="s4__panel__content" id="s4-vol1-content"></div>
+            </div>
+            <!-- Volume II -->
+            <div class="s4__panel" data-volume="2">
+              <div class="s4__panel__header">
+                <span class="s4__panel__title">Vol II — Management</span>
+                <span class="s4__panel__pct" data-pct>0%</span>
+              </div>
+              <div class="s4__panel__content" id="s4-vol2-content"></div>
+            </div>
+            <!-- Volume III -->
+            <div class="s4__panel" data-volume="3">
+              <div class="s4__panel__header">
+                <span class="s4__panel__title">Vol III — Past Performance</span>
+                <span class="s4__panel__pct" data-pct>0%</span>
+              </div>
+              <div class="s4__panel__content" id="s4-vol3-content"></div>
+            </div>
+          </div>
+
+          <!-- Unified doc (shown after fold) -->
+          <div class="s4__unified" id="s4-unified" style="display:none">
+            <div class="t-stage-label" style="margin-bottom:var(--space-sm)">Complete Draft</div>
+            <div class="t-value">3 Volumes — 87 Pages</div>
+          </div>
+
+          <div class="s4__timer" id="s4-timer">
+            <div class="s4__timer__value" id="s4-timer-value">00:00:00</div>
+            <div class="s4__timer__label">Generation Time (simulated 48 hours)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAGE 5 — HUMAN REVIEW -->
+  <section class="stage" id="stage-5" data-stage="5">
+    <div class="layer depth-0" aria-hidden="true">
+      <div class="glow-orb glow-orb--secondary" style="width:400px;height:400px;bottom:-100px;left:30%"></div>
+    </div>
+    <div class="layer depth-4">
+      <div class="stage__inner">
+        <p class="t-stage-label">Stage 5</p>
+        <h2 class="t-stage-title" id="s5-title">Human Review</h2>
+        <p class="t-body" style="margin-bottom:var(--space-xl)">Minimal corrections. Maximum compliance.</p>
+        <div class="s5__workspace">
+          <div class="s5__document" id="s5-doc">
+            <div class="s5__document__page">
+              <div class="s5__document__text-line" style="width:90%"></div>
+              <div class="s5__document__text-line" style="width:100%"></div>
+              <div class="s5__document__text-line s5__document__correction" style="width:85%"></div>
+              <div class="s5__document__replacement"></div>
+              <div class="s5__document__text-line" style="width:95%"></div>
+              <div class="s5__document__text-line" style="width:70%"></div>
+              <div class="s5__document__text-line" style="width:100%"></div>
+              <div class="s5__document__text-line" style="width:90%"></div>
+              <div class="s5__document__text-line s5__document__correction" style="width:75%"></div>
+              <div class="s5__document__replacement"></div>
+              <div class="s5__document__text-line" style="width:100%"></div>
+              <div class="s5__document__text-line" style="width:60%"></div>
+              <div class="s5__document__text-line" style="width:95%"></div>
+              <div class="s5__document__text-line s5__document__correction" style="width:80%"></div>
+              <div class="s5__document__replacement"></div>
+              <div class="s5__document__text-line" style="width:88%"></div>
+              <div class="s5__document__text-line" style="width:100%"></div>
+              <div class="s5__document__text-line" style="width:72%"></div>
+            </div>
+            <div class="s5__stamp" id="s5-stamp">Approved for Delivery</div>
+          </div>
+
+          <div class="s5__scorecard" id="s5-scorecard">
+            <div class="s5__scorecard__title">Compliance Scorecard</div>
+            <div class="s5__score-row" data-score="95">
+              <div class="s5__score-row__label">
+                <span class="s5__score-row__name">Technical Approach</span>
+                <span class="s5__score-row__value">0%</span>
+              </div>
+              <div class="s5__score-row__bar"><div class="s5__score-row__fill"></div></div>
+            </div>
+            <div class="s5__score-row" data-score="91">
+              <div class="s5__score-row__label">
+                <span class="s5__score-row__name">Management Plan</span>
+                <span class="s5__score-row__value">0%</span>
+              </div>
+              <div class="s5__score-row__bar"><div class="s5__score-row__fill"></div></div>
+            </div>
+            <div class="s5__score-row" data-score="88">
+              <div class="s5__score-row__label">
+                <span class="s5__score-row__name">Past Performance</span>
+                <span class="s5__score-row__value">0%</span>
+              </div>
+              <div class="s5__score-row__bar"><div class="s5__score-row__fill"></div></div>
+            </div>
+            <div class="s5__score-row" data-score="96">
+              <div class="s5__score-row__label">
+                <span class="s5__score-row__name">Section L Compliance</span>
+                <span class="s5__score-row__value">0%</span>
+              </div>
+              <div class="s5__score-row__bar"><div class="s5__score-row__fill"></div></div>
+            </div>
+            <div class="s5__score-row" data-score="90">
+              <div class="s5__score-row__label">
+                <span class="s5__score-row__name">Section M Alignment</span>
+                <span class="s5__score-row__value">0%</span>
+              </div>
+              <div class="s5__score-row__bar"><div class="s5__score-row__fill"></div></div>
+            </div>
+            <div class="s5__overall" id="s5-overall">
+              <div class="s5__overall__score" id="s5-overall-score">0%</div>
+              <div class="s5__overall__label">Overall Score</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAGE 6 — DELIVERY -->
+  <section class="stage" id="stage-6" data-stage="6">
+    <div class="layer depth-0" aria-hidden="true">
+      <div class="glow-orb glow-orb--primary" style="width:600px;height:600px;top:-100px;left:50%;transform:translateX(-50%)"></div>
+    </div>
+    <div class="layer depth-4">
+      <div class="stage__inner">
+        <div class="stage__center">
+          <p class="t-stage-label">Stage 6</p>
+          <h2 class="t-stage-title" id="s6-title">Delivery</h2>
+
+          <div class="s6__cover" id="s6-cover">
+            <div class="s6__cover__label">Proposal for</div>
+            <div class="s6__cover__title">FA8620-26-R-0042</div>
+            <div class="s6__cover__client">Apex Consulting Group, LLC</div>
+          </div>
+
+          <div class="s6__deliverables" id="s6-deliverables">
+            <div class="s6__deliverable">
+              <div class="s6__deliverable__icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>
+              </div>
+              <div class="s6__deliverable__name">Proposal Draft</div>
+            </div>
+            <div class="s6__deliverable">
+              <div class="s6__deliverable__icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22,4 12,14.01 9,11.01"/></svg>
+              </div>
+              <div class="s6__deliverable__name">Compliance Scorecard</div>
+            </div>
+            <div class="s6__deliverable">
+              <div class="s6__deliverable__icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="0"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+              </div>
+              <div class="s6__deliverable__name">Section L/M Matrix</div>
+            </div>
+          </div>
+
+          <div class="s6__value-props" id="s6-values">
+            <p><strong>Delivered in 7 business days.</strong> Your team spent <span class="t-accent">4–6 hours</span>. We did the rest.</p>
+            <p style="margin-top:var(--space-md)">We only make more money when you win. <span class="t-accent">2% on award.</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOWCASE SLIDE 1 — Real Output Gallery -->
+  <section class="stage" id="stage-showcase-1" data-stage="showcase1">
+    <div class="layer depth-0" aria-hidden="true">
+      <div class="glow-orb glow-orb--primary" style="width:500px;height:500px;top:20%;right:-100px"></div>
+    </div>
+    <div class="layer depth-4">
+      <div class="stage__inner" style="padding-right:var(--space-xl);max-width:1000px">
+        <div style="text-align:center;margin-bottom:var(--space-lg)">
+          <div class="showcase__badge" style="display:inline-flex">Real Output — Army Research Laboratory</div>
+          <h2 class="t-stage-title" id="sc1-title" style="margin-top:var(--space-sm)">Volume I — Technical Approach</h2>
+          <p class="t-body">30 pages generated for solicitation W911QX24R0005 — TechVision Federal Solutions</p>
+        </div>
+
+        <div class="gallery" id="sc1-gallery" style="opacity:0">
+          <div class="gallery__viewport">
+            <button class="gallery__nav gallery__nav--prev" data-gallery-prev aria-label="Previous page">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15,18 9,12 15,6"/></svg>
+            </button>
+            <button class="gallery__nav gallery__nav--next" data-gallery-next aria-label="Next page">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9,18 15,12 9,6"/></svg>
+            </button>
+            <div class="gallery__track" id="gallery-track">
+              <div class="gallery__slide">
+                <img src="assets/vol1-cover.png" alt="Volume I Cover Page" loading="lazy">
+                <div class="gallery__label">
+                  <span class="gallery__label-text">Cover Page</span>
+                  <span class="gallery__label-page">Volume I — Technical Approach</span>
+                </div>
+              </div>
+              <div class="gallery__slide">
+                <img src="assets/vol1-toc.png" alt="Table of Contents" loading="lazy">
+                <div class="gallery__label">
+                  <span class="gallery__label-text">Table of Contents</span>
+                  <span class="gallery__label-page">30+ sections auto-structured from Section L</span>
+                </div>
+              </div>
+              <div class="gallery__slide">
+                <img src="assets/vol1-servicenow.png" alt="ServiceNow Platform Management" loading="lazy">
+                <div class="gallery__label">
+                  <span class="gallery__label-text">ServiceNow Platform Management</span>
+                  <span class="gallery__label-page">Page 13 of 30</span>
+                </div>
+              </div>
+              <div class="gallery__slide">
+                <img src="assets/vol1-cybersecurity.png" alt="Cybersecurity and Compliance" loading="lazy">
+                <div class="gallery__label">
+                  <span class="gallery__label-text">Cybersecurity & Compliance</span>
+                  <span class="gallery__label-page">Page 14 of 30</span>
+                </div>
+              </div>
+              <div class="gallery__slide">
+                <img src="assets/vol1-staffing.png" alt="Multi-Site Staffing Overview" loading="lazy">
+                <div class="gallery__label">
+                  <span class="gallery__label-text">Multi-Site Staffing Overview</span>
+                  <span class="gallery__label-page">Page 19 of 30 — 60 FTEs across 8 sites</span>
+                </div>
+              </div>
+              <div class="gallery__slide">
+                <img src="assets/vol1-risk.png" alt="Risk Management and CDRL Table" loading="lazy">
+                <div class="gallery__label">
+                  <span class="gallery__label-text">Risk Management & CDRL Deliverables</span>
+                  <span class="gallery__label-page">Page 21 of 30 — 12 CDRLs mapped</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="gallery__dots" id="gallery-dots"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOWCASE SLIDE 2 — By The Numbers -->
+  <section class="stage" id="stage-showcase-2" data-stage="showcase2">
+    <div class="layer depth-0" aria-hidden="true">
+      <div class="glow-orb glow-orb--secondary" style="width:600px;height:600px;bottom:-200px;left:30%"></div>
+    </div>
+    <div class="layer depth-4">
+      <div class="stage__inner">
+        <div class="stage__center">
+          <div class="showcase__badge">By The Numbers</div>
+          <h2 class="t-stage-title" id="sc2-title">What ClicklessAI Delivered</h2>
+          <p class="t-body">Extracted, mapped, and generated — automatically</p>
+
+          <div class="showcase__stats" id="sc2-stats">
+            <div class="showcase__stat">
+              <div class="showcase__stat-value" data-countup="39">0</div>
+              <div class="showcase__stat-label">Pages Generated</div>
+            </div>
+            <div class="showcase__stat">
+              <div class="showcase__stat-value" data-countup="3">0</div>
+              <div class="showcase__stat-label">Compliant Volumes</div>
+            </div>
+            <div class="showcase__stat">
+              <div class="showcase__stat-value" data-countup="12">0</div>
+              <div class="showcase__stat-label">CDRLs Mapped</div>
+            </div>
+            <div class="showcase__stat">
+              <div class="showcase__stat-value" data-countup="60">0</div>
+              <div class="showcase__stat-label">FTEs Staffed</div>
+            </div>
+          </div>
+
+          <div class="showcase__cpars" id="sc2-cpars">
+            <div class="showcase__cpars-ref">
+              <div class="showcase__cpars-ref-name">Reference 1</div>
+              <div class="showcase__cpars-ref-agency">Army / NETCOM</div>
+              <div class="showcase__cpars-ref-score">Exceptional</div>
+              <div class="showcase__cpars-ref-value">$11.2M / 42 FTEs</div>
+            </div>
+            <div class="showcase__cpars-ref">
+              <div class="showcase__cpars-ref-name">Reference 2</div>
+              <div class="showcase__cpars-ref-agency">ARL — APG (Incumbent)</div>
+              <div class="showcase__cpars-ref-score">Exceptional</div>
+              <div class="showcase__cpars-ref-value">$8.5M / 28 FTEs</div>
+            </div>
+            <div class="showcase__cpars-ref">
+              <div class="showcase__cpars-ref-name">Reference 3</div>
+              <div class="showcase__cpars-ref-agency">DHS — CISO</div>
+              <div class="showcase__cpars-ref-score">Exceptional</div>
+              <div class="showcase__cpars-ref-value">$12.5M / 18 FTEs</div>
+            </div>
+            <div class="showcase__cpars-ref">
+              <div class="showcase__cpars-ref-name">Reference 4 (Sub)</div>
+              <div class="showcase__cpars-ref-agency">DISA — Acme Federal</div>
+              <div class="showcase__cpars-ref-score">Exceptional</div>
+              <div class="showcase__cpars-ref-value">$14.8M / 55 FTEs</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA SCREEN -->
+  <section class="stage" id="stage-cta" data-stage="cta">
+    <div class="layer depth-0" aria-hidden="true">
+      <div class="glow-orb glow-orb--primary" style="width:800px;height:800px;top:50%;left:50%;transform:translate(-50%,-50%)"></div>
+    </div>
+    <div class="layer depth-4">
+      <div class="stage__inner">
+        <div class="cta__content">
+          <p class="t-stage-label">Ready?</p>
+          <h2 class="t-hero" id="cta-title" style="margin-bottom:var(--space-md)">Win More.<br>Work Less.</h2>
+          <p class="t-body" style="max-width:450px;margin:0 auto">Stop losing winnable contracts to manual proposal writing. Let ClicklessAI handle it.</p>
+          <div class="cta__buttons">
+            <a href="#" class="cta__btn cta__btn--primary">Start With One Proposal</a>
+            <a href="#" class="cta__btn cta__btn--secondary">Talk About Volume Pricing</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /stage-viewport -->
+
+<script>
+/* ============================================
+   CLICKLESSAI CINEMATIC DEMO ENGINE
+
+   Techniques applied:
+   - GSAP master timeline with labeled sub-timelines
+   - Character-level text reveals (manual split)
+   - CountUp.js for scorecard percentages
+   - Anime.js SVG path drawing concept (inline)
+   - tsParticles ambient background
+   - Float-loop on repository card
+   - Camera push-in (scale) on Stage 4/5
+   - Staggered element entrances (120-150ms)
+   - Typewriter effect for form fields
+   ============================================ */
+
+(function() {
+  'use strict';
+
+  // --- Config ---
+  const STAGE_IDS = ['stage-hero','stage-1','stage-2','stage-3','stage-4','stage-5','stage-6','stage-showcase-1','stage-showcase-2','stage-cta'];
+  const TYPING_SPEED = 35; // ms per character
+
+  // --- State ---
+  let currentStage = 0;
+  let masterTL = null; window._masterTL = null;
+  let soundEnabled = false;
+  let isSkipped = false;
+
+  // --- Helpers ---
+  function $(sel, ctx) { return (ctx || document).querySelector(sel); }
+  function $$(sel, ctx) { return [...(ctx || document).querySelectorAll(sel)]; }
+
+  function showStage(index) {
+    STAGE_IDS.forEach((id, i) => {
+      const el = document.getElementById(id);
+      if (i === index) {
+        el.classList.add('is-active');
+      } else {
+        el.classList.remove('is-active');
+      }
+    });
+    // Update dots
+    $$('.stage-dots__dot').forEach((dot, i) => {
+      dot.classList.remove('is-active');
+      if (i < index) dot.classList.add('is-complete');
+      if (i === index) dot.classList.add('is-active');
+    });
+    // Update progress bar
+    const pct = ((index) / (STAGE_IDS.length - 1)) * 100;
+    $('#progress-bar').style.width = pct + '%';
+    currentStage = index;
+  }
+
+  // When manually seeking (next/prev/key), GSAP fromTo animations don't fire.
+  // This function forces all animated children of the active stage to be visible.
+  function revealStageElements(stageIndex) {
+    const stageEl = document.getElementById(STAGE_IDS[stageIndex]);
+    if (!stageEl) return;
+
+    // Force all elements with opacity 0 inside the active stage to be visible
+    const animated = stageEl.querySelectorAll('[style*="opacity"], .t-stage-label, .t-stage-title, .t-body, .t-stage-number, .cta__btn, .showcase__badge, .showcase__stat, .showcase__cpars-card, .s5__scorecard, .s5__stamp, .s6__deliverable, .s6__cover, .s4__panel, .s3__question, .s2__matrix-row, .s1__form-row');
+    animated.forEach(el => {
+      gsap.set(el, { opacity: 1, y: 0, x: 0, scale: 1, clearProps: 'transform' });
+    });
+
+    // Also set any child elements that might be animated
+    stageEl.querySelectorAll('.stage__inner *').forEach(el => {
+      const style = window.getComputedStyle(el);
+      if (parseFloat(style.opacity) < 0.1) {
+        el.style.opacity = '1';
+      }
+    });
+
+    // Show repo card from stage 1 onward
+    if (stageIndex >= 1 && stageIndex <= 6) {
+      const repo = document.getElementById('repo-card');
+      if (repo) gsap.set(repo, { opacity: 1, y: 0, scale: 1 });
+    }
+
+    // Gallery-specific: reset to first slide
+    if (stageIndex === 7) {
+      const gallery = document.getElementById('sc1-gallery');
+      if (gallery) gsap.set(gallery, { opacity: 1 });
+    }
+  }
+
+  // Typewriter effect
+  function typeText(el, text, speed) {
+    return new Promise(resolve => {
+      el.textContent = '';
+      el.parentElement.classList.add('is-typing');
+      let i = 0;
+      const timer = setInterval(() => {
+        el.textContent += text[i];
+        i++;
+        if (i >= text.length) {
+          clearInterval(timer);
+          el.parentElement.classList.remove('is-typing');
+          resolve();
+        }
+      }, speed);
+    });
+  }
+
+  // Split text into chars for animation
+  function splitChars(el) {
+    const text = el.textContent;
+    el.innerHTML = '';
+    el.classList.add('char-reveal');
+    [...text].forEach(char => {
+      const span = document.createElement('span');
+      span.className = 'char';
+      span.textContent = char === ' ' ? '\u00A0' : char;
+      el.appendChild(span);
+    });
+    return $$('.char', el);
+  }
+
+  // --- Particles ---
+  function initParticles() {
+    if (typeof tsParticles === 'undefined') return;
+    tsParticles.load('particles-bg', {
+      fullScreen: false,
+      particles: {
+        number: { value: window.matchMedia('(pointer: coarse)').matches ? 20 : 50, density: { enable: true, area: 800 } },
+        color: { value: '#4c4aca' },
+        opacity: { value: { min: 0.05, max: 0.2 }, animation: { enable: true, speed: 0.5, minimumValue: 0.02 } },
+        size: { value: { min: 1, max: 3 } },
+        move: { enable: true, speed: 0.3, direction: 'none', random: true, outModes: 'out' },
+        links: { enable: false }
+      },
+      detectRetina: true
+    });
+  }
+
+  // --- Generate panel content lines ---
+  function generateLines(container, count) {
+    container.innerHTML = '';
+    for (let i = 0; i < count; i++) {
+      const line = document.createElement('div');
+      line.className = 's4__panel__line';
+      line.style.width = (60 + Math.random() * 40) + '%';
+      container.appendChild(line);
+    }
+  }
+
+  // --- Build Master Timeline ---
+  function buildTimeline() {
+    gsap.registerPlugin(ScrollTrigger);
+
+    masterTL = gsap.timeline({
+      paused: true,
+      onUpdate: function() {
+        const p = this.progress();
+        $('#progress-bar').style.width = (p * 100) + '%';
+      }
+    });
+    window._masterTL = masterTL;
+    window._stageLabels = stageLabels;
+
+    // ==========================================
+    // HERO
+    // ==========================================
+    addStageLabel(0);
+    masterTL.add(function() {
+      showStage(0);
+      return gsap.timeline()
+        .fromTo('#hero-label', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' })
+        .fromTo('#hero-title', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, '-=0.3')
+        .fromTo('#hero-subtitle', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, '-=0.4')
+        .to({}, { duration: 2 }); // hold
+    }());
+
+    // Transition out hero
+    masterTL.to('#stage-hero .stage__center > *', {
+      opacity: 0, y: -30, stagger: 0.1, duration: 0.5, ease: 'power2.in'
+    });
+
+    // ==========================================
+    // STAGE 1 — DATA CALL
+    // ==========================================
+    const s1TL = gsap.timeline();
+
+    s1TL.add(() => showStage(1));
+    s1TL.fromTo('#stage-1 .t-stage-label', { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: 0.5 });
+    s1TL.fromTo('#s1-title', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6 }, '-=0.3');
+    s1TL.fromTo('#stage-1 .t-body', { opacity: 0 }, { opacity: 1, duration: 0.4 }, '-=0.3');
+
+    // Animate form fields appearing + typing
+    const formData = [
+      { field: 'company', value: 'Apex Consulting Group, LLC' },
+      { field: 'uei', value: 'JXKL9F4MNPQ7' },
+      { field: 'cage', value: '5N2K8' },
+      { field: 'naics', value: '541512 — Computer Systems Design' },
+      { field: 'clearance', value: 'Secret Facility Clearance (Active)' },
+      { field: 'vehicles', value: 'GSA MAS, SEWP V, CIO-SP3' }
+    ];
+
+    formData.forEach((item, i) => {
+      const field = $(`.s1__form__field[data-field="${item.field}"]`);
+      const valueEl = $('.s1__form__value', field);
+
+      s1TL.to(field, {
+        opacity: 1, y: 0, duration: 0.4, ease: 'power2.out',
+        onStart: () => {
+          field.classList.add('is-typing');
+        }
+      }, i === 0 ? '+=0.3' : '-=0.1');
+
+      // Typing effect via GSAP
+      s1TL.to({}, {
+        duration: item.value.length * TYPING_SPEED / 1000,
+        onUpdate: function() {
+          const progress = this.progress();
+          const chars = Math.floor(progress * item.value.length);
+          valueEl.textContent = item.value.substring(0, chars);
+        },
+        onComplete: () => {
+          valueEl.textContent = item.value;
+          field.classList.remove('is-typing');
+        }
+      });
+
+      // Progress bar
+      s1TL.to('#s1-progress', {
+        width: ((i + 1) / formData.length * 100) + '%',
+        duration: 0.3,
+        ease: 'power1.out'
+      }, '<');
+    });
+
+    // Hold, then transform form into repo card
+    s1TL.to({}, { duration: 0.8 });
+
+    // Fade out form
+    s1TL.to('#s1-form', { opacity: 0, scale: 0.9, duration: 0.5, ease: 'power2.in' });
+
+    // Show repo card
+    s1TL.to('#repo-card', {
+      opacity: 1, duration: 0.6, ease: 'power2.out',
+      onComplete: () => {
+        document.getElementById('repo-card').classList.add('is-floating');
+      }
+    });
+
+    s1TL.fromTo('#repo-card', { scale: 0.8, boxShadow: '0 0 0px rgba(76,74,202,0)' }, {
+      scale: 1, boxShadow: '0 0 40px rgba(76,74,202,0.4)', duration: 0.8, ease: 'back.out(1.5)'
+    }, '<');
+
+    s1TL.to({}, { duration: 1 }); // hold
+
+    addStageLabel(1);
+    masterTL.add(s1TL);
+
+    // Transition out Stage 1
+    masterTL.to('#stage-1 .stage__center > :not(.s1__form)', {
+      opacity: 0, y: -20, stagger: 0.08, duration: 0.4
+    });
+
+    // ==========================================
+    // STAGE 2 — RFP SUBMISSION
+    // ==========================================
+    const s2TL = gsap.timeline();
+
+    s2TL.add(() => showStage(2));
+    s2TL.fromTo('#stage-2 .t-stage-label', { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: 0.5 });
+    s2TL.fromTo('#s2-title', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6 }, '-=0.3');
+    s2TL.fromTo('#stage-2 .t-body', { opacity: 0 }, { opacity: 1, duration: 0.4 }, '-=0.3');
+
+    // Document flies in
+    s2TL.fromTo('#s2-doc', { opacity: 0, x: -100, rotation: -5 }, {
+      opacity: 1, x: 0, rotation: 0, duration: 0.8, ease: 'power3.out'
+    });
+
+    // Scan line sweeps down
+    s2TL.fromTo('#s2-scan', { opacity: 0.8, top: '0%' }, {
+      top: '100%', duration: 1.5, ease: 'power1.inOut',
+      onStart: () => { $('#s2-scan').style.opacity = 0.8; }
+    });
+    s2TL.to('#s2-scan', { opacity: 0, duration: 0.2 });
+
+    // Highlight lines glow
+    s2TL.to('.s2__document__line--highlight', {
+      backgroundColor: '#f59e0b', boxShadow: '0 0 8px rgba(245,158,11,0.4)',
+      stagger: 0.15, duration: 0.4
+    }, '-=1');
+
+    // Matrix rows build
+    const matrixRows = $$('#s2-matrix .s2__matrix__row');
+    matrixRows.forEach((row, i) => {
+      s2TL.to(row, {
+        opacity: 1, x: 0, duration: 0.4, ease: 'power2.out'
+      }, i === 0 ? '-=0.3' : '-=0.15');
+    });
+
+    // Repo card pulses to show matching
+    s2TL.to('#repo-card', {
+      boxShadow: '0 0 50px rgba(76,74,202,0.6)', borderColor: '#4c4aca',
+      duration: 0.3, yoyo: true, repeat: 2
+    }, '-=1.5');
+
+    s2TL.to({}, { duration: 1.5 }); // hold
+
+    addStageLabel(2);
+    masterTL.add(s2TL);
+
+    // Transition out Stage 2
+    masterTL.to(['#stage-2 .t-stage-label', '#s2-title', '#stage-2 .t-body'], {
+      opacity: 0, y: -20, stagger: 0.08, duration: 0.4
+    });
+    masterTL.to(['#s2-doc', '#s2-matrix'], { opacity: 0, duration: 0.4 }, '<');
+
+    // ==========================================
+    // STAGE 3 — RFP-SPECIFIC DATA CALL
+    // ==========================================
+    const s3TL = gsap.timeline();
+
+    s3TL.add(() => showStage(3));
+    s3TL.fromTo('#stage-3 .t-stage-label', { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: 0.5 });
+    s3TL.fromTo('#s3-title', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6 }, '-=0.3');
+    s3TL.fromTo('#stage-3 .t-body', { opacity: 0 }, { opacity: 1, duration: 0.4 }, '-=0.3');
+
+    // Three question cards appear, get answered, flip green
+    const qCards = $$('.s3__question__card');
+    qCards.forEach((card, i) => {
+      const answer = $('.s3__question__answer', card);
+
+      // Card appears
+      s3TL.to(card, { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(1.2)' }, i === 0 ? '+=0.3' : '+=0.2');
+
+      // Pause, then answer appears
+      s3TL.to({}, { duration: 0.6 });
+      s3TL.to(answer, { opacity: 1, height: 'auto', duration: 0.5, ease: 'power2.out' });
+
+      // Flip green
+      s3TL.to({}, { duration: 0.3 });
+      s3TL.add(() => {
+        card.classList.add('is-complete');
+        $('.s3__question__label', card).textContent = 'Confirmed';
+      });
+
+      // Repo card pulse
+      s3TL.to('#repo-card', {
+        boxShadow: '0 0 50px rgba(76,74,202,0.6)', duration: 0.2, yoyo: true, repeat: 1
+      }, '<');
+    });
+
+    // Status text
+    s3TL.to('#s3-status', { opacity: 1, duration: 0.6, ease: 'power2.out' }, '+=0.5');
+    s3TL.to({}, { duration: 1.5 }); // hold
+
+    addStageLabel(3);
+    masterTL.add(s3TL);
+
+    // Transition out Stage 3
+    masterTL.to('#stage-3 .stage__center > *', {
+      opacity: 0, y: -20, stagger: 0.08, duration: 0.4
+    });
+
+    // ==========================================
+    // STAGE 4 — DRAFT GENERATION
+    // ==========================================
+    const s4TL = gsap.timeline();
+
+    // Generate content lines
+    generateLines($('#s4-vol1-content'), 30);
+    generateLines($('#s4-vol2-content'), 25);
+    generateLines($('#s4-vol3-content'), 20);
+
+    s4TL.add(() => showStage(4));
+    s4TL.fromTo('#stage-4 .t-stage-label', { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: 0.5 });
+    s4TL.fromTo('#s4-title', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6 }, '-=0.3');
+    s4TL.fromTo('#stage-4 .t-body', { opacity: 0 }, { opacity: 1, duration: 0.4 }, '-=0.3');
+
+    // Camera push-in
+    s4TL.fromTo('#stage-4', { scale: 1 }, { scale: 1.05, duration: 1, ease: 'power2.out' });
+
+    // Panels appear
+    const panels = $$('.s4__panel');
+    panels.forEach((panel, i) => {
+      s4TL.to(panel, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, i === 0 ? '+=0.2' : '-=0.35');
+    });
+
+    // Timer appears
+    s4TL.to('#s4-timer', { opacity: 1, duration: 0.4 });
+
+    // Fill panels simultaneously with line reveals + percentage + timer
+    const fillDuration = 4;
+    const volumeContents = [
+      { el: '#s4-vol1-content', lines: 30 },
+      { el: '#s4-vol2-content', lines: 25 },
+      { el: '#s4-vol3-content', lines: 20 }
+    ];
+
+    // All three fill at once
+    s4TL.to({}, {
+      duration: fillDuration,
+      onUpdate: function() {
+        const p = this.progress();
+        // Fill lines
+        volumeContents.forEach((vol, vi) => {
+          const lines = $$('.s4__panel__line', document.querySelector(vol.el));
+          const activeCount = Math.floor(p * lines.length);
+          lines.forEach((line, li) => {
+            if (li < activeCount) line.classList.add('is-active');
+          });
+          // Update percentage
+          panels[vi].querySelector('[data-pct]').textContent = Math.floor(p * 100) + '%';
+        });
+        // Timer counts from 00:00:00 to 48:00:00
+        const hrs = Math.floor(p * 48);
+        const mins = Math.floor((p * 48 * 60) % 60);
+        const secs = Math.floor((p * 48 * 3600) % 60);
+        $('#s4-timer-value').textContent =
+          String(hrs).padStart(2,'0') + ':' +
+          String(mins).padStart(2,'0') + ':' +
+          String(secs).padStart(2,'0');
+
+        // Pulse repo card periodically
+        if (Math.floor(p * 20) !== Math.floor((p - 0.001) * 20)) {
+          gsap.to('#repo-card', {
+            boxShadow: '0 0 50px rgba(76,74,202,0.5)', duration: 0.15, yoyo: true, repeat: 1
+          });
+        }
+      },
+      onComplete: () => {
+        $('#s4-timer-value').textContent = '48:00:00';
+        panels.forEach(p => p.querySelector('[data-pct]').textContent = '100%');
+      }
+    });
+
+    // Fold panels into unified document
+    s4TL.to('.s4__panel', { opacity: 0, scale: 0.8, stagger: 0.1, duration: 0.5 }, '+=0.5');
+    s4TL.add(() => {
+      $('#s4-panels').style.display = 'none';
+      $('#s4-unified').style.display = 'block';
+    });
+    s4TL.to('#s4-unified', { opacity: 1, scale: 1, duration: 0.6, ease: 'back.out(1.5)' });
+
+    // Scale back
+    s4TL.to('#stage-4', { scale: 1, duration: 0.8, ease: 'power2.inOut' });
+
+    s4TL.to({}, { duration: 1 }); // hold
+
+    addStageLabel(4);
+    masterTL.add(s4TL);
+
+    // Transition out Stage 4
+    masterTL.to('#stage-4 .stage__center > *', {
+      opacity: 0, y: -20, stagger: 0.06, duration: 0.3
+    });
+
+    // ==========================================
+    // STAGE 5 — HUMAN REVIEW
+    // ==========================================
+    const s5TL = gsap.timeline();
+
+    s5TL.add(() => showStage(5));
+    s5TL.fromTo('#stage-5 .t-stage-label', { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: 0.5 });
+    s5TL.fromTo('#s5-title', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6 }, '-=0.3');
+    s5TL.fromTo('#stage-5 .t-body', { opacity: 0 }, { opacity: 1, duration: 0.4 }, '-=0.3');
+
+    // Document appears
+    s5TL.fromTo('#s5-doc', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6 });
+
+    // Red pen corrections (3 lines with strikethrough then replacement)
+    const corrections = $$('.s5__document__correction');
+    const replacements = $$('.s5__document__replacement');
+
+    corrections.forEach((corr, i) => {
+      s5TL.add(() => corr.classList.add('is-active'), '+=0.5');
+      s5TL.to(replacements[i], { opacity: 1, duration: 0.4 }, '+=0.3');
+    });
+
+    // Scorecard builds
+    s5TL.fromTo('#s5-scorecard', { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.5 }, '-=2');
+
+    const scoreRows = $$('.s5__score-row');
+    scoreRows.forEach((row, i) => {
+      const score = parseInt(row.dataset.score);
+      const fill = $('.s5__score-row__fill', row);
+      const valueEl = $('.s5__score-row__value', row);
+
+      s5TL.to(row, { opacity: 1, x: 0, duration: 0.4 }, i === 0 ? '+=0.2' : '-=0.15');
+
+      s5TL.to(fill, { width: score + '%', duration: 0.8, ease: 'power2.out' }, '<');
+      s5TL.to({}, {
+        duration: 0.8,
+        onUpdate: function() {
+          valueEl.textContent = Math.floor(this.progress() * score) + '%';
+        },
+        onComplete: () => { valueEl.textContent = score + '%'; }
+      }, '<');
+    });
+
+    // Overall score
+    s5TL.to('#s5-overall', { opacity: 1, duration: 0.5 }, '+=0.3');
+    s5TL.to({}, {
+      duration: 1,
+      onUpdate: function() {
+        $('#s5-overall-score').textContent = Math.floor(this.progress() * 92) + '%';
+      },
+      onComplete: () => { $('#s5-overall-score').textContent = '92%'; }
+    });
+
+    // Camera push-in for stamp
+    s5TL.to('#stage-5', { scale: 1.05, duration: 0.5, ease: 'power2.out' }, '+=0.3');
+
+    // Stamp
+    s5TL.to('#s5-stamp', {
+      opacity: 1, scale: 1, duration: 0.15, ease: 'power4.out'
+    });
+    s5TL.to('#s5-stamp', {
+      boxShadow: '0 0 60px rgba(34,197,94,0.5)', duration: 0.6
+    });
+
+    // Scale back
+    s5TL.to('#stage-5', { scale: 1, duration: 0.8, ease: 'power2.inOut' }, '+=0.3');
+
+    s5TL.to({}, { duration: 1.5 }); // hold
+
+    addStageLabel(5);
+    masterTL.add(s5TL);
+
+    // Transition out Stage 5
+    masterTL.to('#stage-5 .stage__inner > *', {
+      opacity: 0, y: -20, stagger: 0.08, duration: 0.4
+    });
+
+    // ==========================================
+    // STAGE 6 — DELIVERY
+    // ==========================================
+    const s6TL = gsap.timeline();
+
+    s6TL.add(() => showStage(6));
+    s6TL.fromTo('#stage-6 .t-stage-label', { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: 0.5 });
+    s6TL.fromTo('#s6-title', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6 }, '-=0.3');
+
+    // Cover page
+    s6TL.to('#s6-cover', { opacity: 1, scale: 1, duration: 0.8, ease: 'back.out(1.3)' });
+
+    // Deliverable cards
+    const deliverables = $$('.s6__deliverable');
+    deliverables.forEach((card, i) => {
+      s6TL.to(card, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, i === 0 ? '+=0.5' : '-=0.3');
+    });
+
+    // Value props
+    s6TL.to('#s6-values', { opacity: 1, duration: 0.8 }, '+=0.5');
+
+    s6TL.to({}, { duration: 2 }); // hold
+
+    addStageLabel(6);
+    masterTL.add(s6TL);
+
+    // Transition out Stage 6
+    masterTL.to('#stage-6 .stage__center > *', {
+      opacity: 0, y: -20, stagger: 0.06, duration: 0.3
+    });
+
+    // ==========================================
+    // SHOWCASE SLIDE 1 — Real Output Gallery
+    // ==========================================
+    const sc1TL = gsap.timeline();
+    const SLIDE_COUNT = 6;
+    let galleryIndex = 0;
+
+    // Build gallery dots
+    const dotsContainer = $('#gallery-dots');
+    for (let i = 0; i < SLIDE_COUNT; i++) {
+      const dot = document.createElement('div');
+      dot.className = 'gallery__dot' + (i === 0 ? ' is-active' : '');
+      dot.dataset.slide = i;
+      dotsContainer.appendChild(dot);
+    }
+
+    function setGallerySlide(idx) {
+      galleryIndex = idx;
+      $('#gallery-track').style.transform = 'translateX(-' + (idx * 100) + '%)';
+      $$('.gallery__dot').forEach((d, i) => {
+        d.classList.toggle('is-active', i === idx);
+      });
+    }
+
+    // Gallery manual nav (works when paused)
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('[data-gallery-prev]')) {
+        setGallerySlide(Math.max(0, galleryIndex - 1));
+      }
+      if (e.target.closest('[data-gallery-next]')) {
+        setGallerySlide(Math.min(SLIDE_COUNT - 1, galleryIndex + 1));
+      }
+      const dot = e.target.closest('.gallery__dot');
+      if (dot) setGallerySlide(parseInt(dot.dataset.slide));
+    });
+
+    sc1TL.add(() => showStage(7));
+    sc1TL.fromTo('#stage-showcase-1 .showcase__badge', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5 }, '+=0.2');
+    sc1TL.fromTo('#sc1-title', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6 }, '-=0.3');
+    sc1TL.fromTo('#stage-showcase-1 .t-body', { opacity: 0 }, { opacity: 1, duration: 0.4 }, '-=0.3');
+
+    // Gallery fades in
+    sc1TL.to('#sc1-gallery', { opacity: 1, duration: 0.6, ease: 'power2.out' }, '+=0.2');
+
+    // Auto-advance through slides with hold time
+    for (let i = 1; i < SLIDE_COUNT; i++) {
+      sc1TL.to({}, { duration: 2 }); // hold current slide
+      sc1TL.add(() => setGallerySlide(i));
+      // Subtle zoom on the gallery viewport for cinematic feel
+      sc1TL.fromTo('#sc1-gallery .gallery__viewport',
+        { scale: 1 },
+        { scale: 1.01, duration: 1.8, ease: 'power1.inOut', yoyo: true, repeat: 0 },
+        '<'
+      );
+    }
+
+    sc1TL.to({}, { duration: 2.5 }); // hold last slide
+
+    addStageLabel(7);
+    masterTL.add(sc1TL);
+
+    // Transition out Showcase 1
+    masterTL.to('#sc1-gallery', { opacity: 0, y: -20, duration: 0.4 });
+    masterTL.to('#stage-showcase-1 .showcase__badge, #sc1-title, #stage-showcase-1 .t-body', {
+      opacity: 0, y: -20, stagger: 0.06, duration: 0.3
+    }, '<');
+
+    // ==========================================
+    // SHOWCASE SLIDE 2 — By The Numbers
+    // ==========================================
+    const sc2TL = gsap.timeline();
+
+    sc2TL.add(() => showStage(8));
+    sc2TL.fromTo('#stage-showcase-2 .showcase__badge', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5 }, '+=0.2');
+    sc2TL.fromTo('#sc2-title', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6 }, '-=0.3');
+    sc2TL.fromTo('#stage-showcase-2 .t-body', { opacity: 0 }, { opacity: 1, duration: 0.4 }, '-=0.3');
+
+    // Stat cards with count-up
+    const statCards = $$('#sc2-stats .showcase__stat');
+    statCards.forEach((card, i) => {
+      const valueEl = card.querySelector('.showcase__stat-value');
+      const target = parseInt(valueEl.dataset.countup);
+      sc2TL.to(card, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }, i === 0 ? '+=0.3' : '-=0.2');
+      sc2TL.to({}, {
+        duration: 0.8,
+        onUpdate: function() {
+          valueEl.textContent = Math.floor(this.progress() * target);
+        },
+        onComplete: () => { valueEl.textContent = target; }
+      }, '<');
+    });
+
+    // CPARS reference cards
+    const cparsCards = $$('#sc2-cpars .showcase__cpars-ref');
+    cparsCards.forEach((card, i) => {
+      sc2TL.to(card, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }, i === 0 ? '+=0.5' : '-=0.2');
+    });
+
+    sc2TL.to({}, { duration: 3 }); // hold
+
+    addStageLabel(8);
+    masterTL.add(sc2TL);
+
+    // Transition out Showcase 2
+    masterTL.to('#stage-showcase-2 .stage__center > *', {
+      opacity: 0, y: -20, stagger: 0.06, duration: 0.3
+    });
+
+    // ==========================================
+    // CTA
+    // ==========================================
+    const ctaTL = gsap.timeline();
+
+    ctaTL.add(() => {
+      showStage(9);
+      // Hide repo card for CTA
+      gsap.to('#repo-card', { opacity: 0, duration: 0.5 });
+    });
+    ctaTL.fromTo('#stage-cta .t-stage-label', { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: 0.5 });
+    ctaTL.fromTo('#cta-title', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, '-=0.3');
+    ctaTL.fromTo('#stage-cta .t-body', { opacity: 0 }, { opacity: 1, duration: 0.5 }, '-=0.4');
+    ctaTL.fromTo('.cta__btn', { opacity: 0, y: 20 }, { opacity: 1, y: 0, stagger: 0.15, duration: 0.6, ease: 'back.out(1.3)' }, '-=0.2');
+
+    addStageLabel(9);
+    masterTL.add(ctaTL);
+
+    // Record stage start times by scanning showStage calls
+    // We'll find them by checking where each stage becomes active
+    // stageLabels already built inline during timeline construction
+
+    // Play!
+    masterTL.play();
+  }
+
+  // --- Stage Markers (for manual navigation) ---
+  // Labels are added inline when building the timeline via addStageLabel()
+  let stageLabels = []; window._stageLabels = null; // [{label, index}] — ordered by timeline position
+
+  function addStageLabel(stageIndex) {
+    const label = 'stage_' + stageIndex;
+    masterTL.addLabel(label);
+    stageLabels.push({ label, index: stageIndex });
+  }
+
+  function getCurrentLabelIdx() {
+    const t = masterTL.time();
+    let current = 0;
+    for (let i = 0; i < stageLabels.length; i++) {
+      const labelTime = masterTL.labels[stageLabels[i].label];
+      if (labelTime !== undefined && labelTime <= t + 0.15) current = i;
+    }
+    return current;
+  }
+
+  // --- Play / Pause ---
+  let isPaused = false;
+
+  function updatePlayButton() {
+    const iconPause = $('#icon-pause');
+    const iconPlay = $('#icon-play');
+    const btn = $('#btn-play');
+    if (isPaused) {
+      iconPause.style.display = 'none';
+      iconPlay.style.display = 'block';
+      btn.style.background = 'rgba(17, 17, 17, 0.8)';
+      btn.style.borderColor = 'var(--color-border)';
+    } else {
+      iconPause.style.display = 'block';
+      iconPlay.style.display = 'none';
+      btn.style.background = 'rgba(76, 74, 202, 0.2)';
+      btn.style.borderColor = 'var(--color-primary)';
+    }
+  }
+
+  function initPlayPause() {
+    $('#btn-play').addEventListener('click', () => {
+      if (!masterTL) return;
+      isPaused = !isPaused;
+      if (isPaused) {
+        masterTL.pause();
+      } else {
+        isSkipped = false;
+        masterTL.resume();
+      }
+      updatePlayButton();
+    });
+  }
+
+  // --- Next / Prev ---
+  function goToStage(direction) {
+    if (!masterTL || stageLabels.length === 0) return;
+
+    const cur = getCurrentLabelIdx();
+    let target;
+
+    if (direction === 'next') {
+      target = Math.min(cur + 1, stageLabels.length - 1);
+    } else {
+      // If we're more than 1.5s into the current stage, go to its start first
+      const curLabel = stageLabels[cur].label;
+      const curLabelTime = masterTL.labels[curLabel] || 0;
+      const elapsed = masterTL.time() - curLabelTime;
+      if (elapsed > 1.5) {
+        target = cur;
+      } else {
+        target = Math.max(cur - 1, 0);
+      }
+    }
+
+    const entry = stageLabels[target];
+    if (!entry) return;
+
+    // Pause and seek instantly
+    isPaused = true;
+    masterTL.pause();
+    masterTL.seek(entry.label);
+    showStage(entry.index);
+    revealStageElements(entry.index);
+    updatePlayButton();
+  }
+
+  function goToStageByIndex(stageIndex) {
+    if (!masterTL || stageLabels.length === 0) return;
+    const entry = stageLabels.find(s => s.index === stageIndex);
+    if (!entry) return;
+
+    isPaused = true;
+    masterTL.pause();
+    masterTL.seek(entry.label);
+    showStage(entry.index);
+    revealStageElements(entry.index);
+    updatePlayButton();
+  }
+
+  function initNavigation() {
+    $('#btn-prev').addEventListener('click', () => goToStage('prev'));
+    $('#btn-next').addEventListener('click', () => goToStage('next'));
+
+    // Stage dots are clickable
+    $$('.stage-dots__dot').forEach(dot => {
+      dot.addEventListener('click', () => {
+        const idx = parseInt(dot.dataset.dot);
+        goToStageByIndex(idx);
+      });
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); goToStage('prev'); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); goToStage('next'); }
+      if (e.key === ' ') {
+        e.preventDefault();
+        $('#btn-play').click();
+      }
+      // Number keys 0-9 jump to stages
+      const num = parseInt(e.key);
+      if (!isNaN(num) && num >= 0 && num <= 9) {
+        e.preventDefault();
+        goToStageByIndex(num);
+      }
+    });
+  }
+
+  // --- Sound Toggle ---
+  function initSound() {
+    const btn = $('#btn-sound');
+    btn.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      btn.innerHTML = soundEnabled
+        ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 010 14.14"/><path d="M15.54 8.46a5 5 0 010 7.07"/></svg>'
+        : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
+    });
+  }
+
+  // --- Skip Button ---
+  function initSkip() {
+    $('#btn-skip').addEventListener('click', () => {
+      if (isSkipped) return;
+      isSkipped = true;
+      isPaused = true;
+      masterTL.pause();
+      updatePlayButton();
+      // Hide all stages, show CTA
+      STAGE_IDS.forEach(id => document.getElementById(id).classList.remove('is-active'));
+      document.getElementById('stage-cta').classList.add('is-active');
+      gsap.to('#repo-card', { opacity: 0, duration: 0.3 });
+      // Animate CTA in
+      gsap.fromTo('#stage-cta .t-stage-label', { opacity: 0, y: 15 }, { opacity: 1, y: 0, duration: 0.5 });
+      gsap.fromTo('#cta-title', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', delay: 0.2 });
+      gsap.fromTo('#stage-cta .t-body', { opacity: 0 }, { opacity: 1, duration: 0.5, delay: 0.4 });
+      gsap.fromTo('.cta__btn', { opacity: 0, y: 20 }, { opacity: 1, y: 0, stagger: 0.15, duration: 0.6, ease: 'back.out(1.3)', delay: 0.6 });
+      $('#progress-bar').style.width = '100%';
+      $$('.stage-dots__dot').forEach(d => d.classList.add('is-complete'));
+    });
+  }
+
+  // --- Init ---
+  function init() {
+    // Ensure GSAP plays even in background tabs
+    gsap.ticker.lagSmoothing(0);
+
+    initParticles();
+    initSound();
+    initSkip();
+    initPlayPause();
+    initNavigation();
+    // Small delay to let fonts load
+    setTimeout(buildTimeline, 500);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+})();
+</script>
+
+</body>
+</html>
